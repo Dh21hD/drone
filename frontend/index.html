@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- 
+  【前端入口HTML文件】无人机信息管理系统页面入口
+  
+  文件职责：
+  1. 定义HTML页面结构
+  2. 引入应用入口脚本
+  3. 设置页面元信息
+  
+  页面结构：
+  - head: 页面元数据（字符编码、视口设置、标题等）
+  - body: 应用挂载点和脚本引入
+  
+  关键元素：
+  - <div id="app">: Vue应用挂载目标元素
+  - <script src="/src/main.js">: 应用入口脚本
+  
+  技术栈：Vue 3 + Vite
+-->
+<html lang="zh-CN">
+  <head>
+    <!-- 字符编码设置 -->
+    <meta charset="UTF-8" />
+    <!-- 网站图标 -->
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <!-- 响应式视口设置 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 页面标题 -->
+    <title>无人机信息管理系统</title>
+  </head>
+  <body>
+    <!-- Vue应用挂载点 -->
+    <div id="app"></div>
+    <!-- 应用入口脚本（ES模块方式引入） -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

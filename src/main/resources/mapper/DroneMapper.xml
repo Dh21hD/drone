@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+ 【MyBatis Mapper 配置文件】无人机数据访问映射文件
+ 
+ 文件职责：
+ - 定义数据库表 drones 与实体类 Drone 的映射关系
+ - 定义 CRUD 操作的 SQL 语句
+ 
+ 对应接口：com.example.drone.mapper.DroneMapper
+ 
+ 映射配置：
+ - resultMap: 定义数据库列与实体属性的映射
+ - sql: 定义可复用的 SQL 片段
+ - select/insert/update/delete: 定义具体的数据库操作
+ 
+ 数据库表结构（drones）：
+ - id: INTEGER PRIMARY KEY AUTOINCREMENT
+ - name: VARCHAR(100) NOT NULL
+ - model: VARCHAR(50) NOT NULL
+ - manufacturer: VARCHAR(100) NOT NULL
+ - weight: DOUBLE NOT NULL
+ - max_altitude: INTEGER NOT NULL
+ - max_flight_time: INTEGER NOT NULL
+ - description: VARCHAR(500)
+ - status: VARCHAR(20) DEFAULT 'active'
+ - created_at: VARCHAR(20) NOT NULL
+ - updated_at: VARCHAR(20) NOT NULL
+-->
+<mapper namespace="com.example.drone.mapper.DroneMapper">
+
+    <!--
+     结果映射：将数据库列映射到 Drone 实体属性
+     
+     映射规则：
+     - 数据库下划线命名 → 实体驼峰命名（通过 map-underscore-to-camel-case 配置自动转换）
+     - id: 主键字段
+     - result: 普通字段
+    -->
+    <resultMap id="DroneResultMap" type="com.example.drone.entity.Drone">
+        <id column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="model" property="model" />
+        <result column="manufacturer" property="manufacturer" />
+        <result column="weight" property="weight" />
+        <result column="max_altitude" property="maxAltitude" />
+        <result column="max_flight_time" property="maxFlightTime" />
+        <result column="description" property="description" />
+        <result column="status" property="status" />
+        <result column="created_at" property="createdAt" />
+        <result column="updated_at" property="updatedAt" />
+    </resultMap>
+
+    <!--
+     基础列列表：定义所有字段名，用于复用
+     
+     包含字段：
+     id, name, model, manufacturer, weight, max_altitude, 
+     max_flight_time, description, status, created_at, updated_at
+    -->
+    <sql id="Base_Column_List">
+        id, name, model, manufacturer, weight, max_altitude, max_flight_time, description, status, created_at, updated_at
+    </sql>
+
+    <!--
+     查询所有无人机
+     
+     SQL 逻辑：
+     - 查询所有字段
+     - 按创建时间降序排列（最新的在前）
+     
+     @return Drone 实体列表
+    -->
+    <select id="findAll" resultMap="DroneResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM drones
+        ORDER BY created_at DESC
+    </select>
+
+    <!--
+     根据 ID 查询无人机
+     
+     SQL 逻辑：
+     - 通过主键 ID 查询单条记录
+     
+     @param id 无人机 ID
+     @return Drone 实体（不存在返回 null）
+    -->
+    <select id="findById" parameterType="java.lang.Long" resultMap="DroneResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM drones
+        WHERE id = #{id}
+    </select>
+
+    <!--
+     根据名称模糊搜索无人机
+     
+     SQL 逻辑：
+     - 使用 LIKE 进行模糊匹配
+     - SQLite 使用 || 连接字符串
+     - 按创建时间降序排列
+     
+     @param name 搜索关键词
+     @return 匹配的 Drone 实体列表
+    -->
+    <select id="findByName" parameterType="java.lang.String" resultMap="DroneResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM drones
+        WHERE name LIKE '%' || #{name} || '%'
+        ORDER BY created_at DESC
+    </select>
+
+    <!--
+     插入新无人机
+     
+     SQL 逻辑：
+     - 插入所有必填字段和可选字段
+     - 由数据库自动生成 ID（AUTOINCREMENT）
+     
+     @param drone Drone 实体
+     @return 影响的行数
+    -->
+    <insert id="insert" parameterType="com.example.drone.entity.Drone">
+        INSERT INTO drones (name, model, manufacturer, weight, max_altitude, max_flight_time, description, status, created_at, updated_at)
+        VALUES (#{name}, #{model}, #{manufacturer}, #{weight}, #{maxAltitude}, #{maxFlightTime}, #{description}, #{status}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <!--
+     更新无人机信息
+     
+     SQL 逻辑：
+     - 更新除 ID 和创建时间外的所有字段
+     - 条件：ID 匹配
+     
+     @param drone Drone 实体（包含 ID）
+     @return 影响的行数
+    -->
+    <update id="update" parameterType="com.example.drone.entity.Drone">
+        UPDATE drones
+        SET name = #{name},
+            model = #{model},
+            manufacturer = #{manufacturer},
+            weight = #{weight},
+            max_altitude = #{maxAltitude},
+            max_flight_time = #{maxFlightTime},
+            description = #{description},
+            status = #{status},
+            updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <!--
+     根据 ID 删除无人机
+     
+     SQL 逻辑：
+     - 通过主键 ID 删除记录
+     
+     @param id 无人机 ID
+     @return 影响的行数
+    -->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM drones WHERE id = #{id}
+    </delete>
+
+</mapper>

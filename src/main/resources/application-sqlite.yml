@@ -1,0 +1,32 @@
+# 【SQLite数据库配置文件】无人机管理系统SQLite环境配置
+# 
+# 文件职责：
+# 1. 配置SQLite数据库连接信息
+# 2. 作为多环境配置的一部分，与application.yml配合使用
+# 
+# 使用方式：
+# 在application.yml中设置 spring.profiles.active=sqlite 即可激活此配置
+# 
+# SQLite特点：
+# - 嵌入式数据库，无需独立服务
+# - 数据存储在本地文件中
+# - 适合开发、测试和轻量级应用
+# 
+# 数据库连接信息说明：
+# - url: JDBC连接URL（指定SQLite数据库文件路径）
+# - username: 数据库用户名（SQLite实际不使用，但保留配置）
+# - password: 数据库密码（SQLite实际不使用，但保留配置）
+# - driver-class-name: SQLite JDBC驱动类名
+
+spring:
+  datasource:
+    # SQLite JDBC连接URL
+    # 格式: jdbc:sqlite:文件路径
+    # ./example_db.sqlite 表示项目根目录下的SQLite数据库文件
+    url: jdbc:sqlite:./example_db.sqlite
+    # 数据库用户名（SQLite不需要，但为保持配置统一保留）
+    username: admin
+    # 数据库密码（SQLite不需要，但为保持配置统一保留）
+    password: password
+    # SQLite JDBC驱动类
+    driver-class-name: org.sqlite.JDBC
