@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  # Thymeleaf 配置
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+    cache: false  # 开发环境关闭缓存
+
+  # 数据源配置（SQLite）
+  datasource:
+    url: jdbc:sqlite:drone.db
+    driver-class-name: org.sqlite.JDBC
+
+# MyBatis 配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.drone.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 日志配置
+logging:
+  level:
+    com.example.drone: DEBUG
+    root: INFO

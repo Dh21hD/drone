@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- MyBatis SQL映射文件 -->
+<mapper namespace="com.example.drone.mapper.DroneMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="DroneResultMap" type="com.example.drone.entity.Drone">
+        <id column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="model" property="model" />
+        <result column="manufacturer" property="manufacturer" />
+        <result column="weight" property="weight" />
+        <result column="max_altitude" property="maxAltitude" />
+        <result column="max_flight_time" property="maxFlightTime" />
+        <result column="description" property="description" />
+        <result column="status" property="status" />
+        <result column="created_at" property="createdAt" />
+        <result column="updated_at" property="updatedAt" />
+    </resultMap>
+
+    <!-- 基础列列表 -->
+    <sql id="Base_Column_List">
+        id, name, model, manufacturer, weight, max_altitude, 
+        max_flight_time, description, status, created_at, updated_at
+    </sql>
+
+    <!-- 查询所有 -->
+    <select id="findAll" resultMap="DroneResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM drones
+        ORDER BY created_at DESC
+    </select>
+
+    <!-- 根据ID查询 -->
+    <select id="findById" parameterType="java.lang.Long" resultMap="DroneResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM drones
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据名称搜索 -->
+    <select id="findByName" parameterType="java.lang.String" resultMap="DroneResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM drones
+        WHERE name LIKE '%' || #{name} || '%'
+        ORDER BY created_at DESC
+    </select>
+
+    <!-- 插入 -->
+    <insert id="insert" parameterType="com.example.drone.entity.Drone">
+        INSERT INTO drones (name, model, manufacturer, weight, max_altitude, 
+                           max_flight_time, description, status, created_at, updated_at)
+        VALUES (#{name}, #{model}, #{manufacturer}, #{weight}, #{maxAltitude}, 
+                #{maxFlightTime}, #{description}, #{status}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <!-- 更新 -->
+    <update id="update" parameterType="com.example.drone.entity.Drone">
+        UPDATE drones
+        SET name = #{name},
+            model = #{model},
+            manufacturer = #{manufacturer},
+            weight = #{weight},
+            max_altitude = #{maxAltitude},
+            max_flight_time = #{maxFlightTime},
+            description = #{description},
+            status = #{status},
+            updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除 -->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM drones WHERE id = #{id}
+    </delete>
+
+</mapper>

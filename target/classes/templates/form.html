@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${isEdit ? '编辑无人机' : '添加无人机'}">无人机表单</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <h2 th:text="${isEdit ? '编辑无人机' : '添加无人机'}" class="text-center mb-4"></h2>
+        
+        <!-- 表单 -->
+        <div class="card">
+            <div class="card-body">
+                <!-- 添加模式表单 -->
+                <form th:if="${!isEdit}" th:action="@{/save}" th:object="${drone}" method="post">
+                    <div class="form-group">
+                        <label>名称 *</label>
+                        <input type="text" th:field="*{name}" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>型号 *</label>
+                        <input type="text" th:field="*{model}" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>制造商 *</label>
+                        <input type="text" th:field="*{manufacturer}" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>重量(kg) *</label>
+                        <input type="number" step="0.01" th:field="*{weight}" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>最大飞行高度(m) *</label>
+                        <input type="number" th:field="*{maxAltitude}" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>最大飞行时间(min) *</label>
+                        <input type="number" th:field="*{maxFlightTime}" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>描述</label>
+                        <textarea th:field="*{description}" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select th:field="*{status}" class="form-control">
+                            <option value="active">正常</option>
+                            <option value="inactive">停用</option>
+                            <option value="maintenance">维护中</option>
+                            <option value="deployed">已部署</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">保存</button>
+                        <a th:href="@{/}" class="btn btn-secondary">返回</a>
+                    </div>
+                </form>
+                
+                <!-- 编辑模式表单 -->
+                <form th:if="${isEdit}" th:action="@{/update/{id}(id=${droneId})}" 
+                      th:object="${drone}" method="post">
+                    <div class="form-group">
+                        <label>名称 *</label>
+                        <input type="text" th:field="*{name}" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>型号 *</label>
+                        <input type="text" th:field="*{model}" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>制造商 *</label>
+                        <input type="text" th:field="*{manufacturer}" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>重量(kg) *</label>
+                        <input type="number" step="0.01" th:field="*{weight}" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>最大飞行高度(m) *</label>
+                        <input type="number" th:field="*{maxAltitude}" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>最大飞行时间(min) *</label>
+                        <input type="number" th:field="*{maxFlightTime}" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>描述</label>
+                        <textarea th:field="*{description}" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select th:field="*{status}" class="form-control">
+                            <option value="active">正常</option>
+                            <option value="inactive">停用</option>
+                            <option value="maintenance">维护中</option>
+                            <option value="deployed">已部署</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">更新</button>
+                        <a th:href="@{/}" class="btn btn-secondary">返回</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
